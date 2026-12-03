@@ -14,6 +14,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/quote') return handleQuote(request, env, url);
+    // 검색엔진이 같은 페이지를 두 주소로 보지 않게 대표 주소(www)로 모은다.
+    // 네이버 색인 · 광고 랜딩 · canonical 이 모두 www 다. API 는 건드리지 않는다.
+    if (url.hostname === 'onlycartalk.com' && (request.method === 'GET' || request.method === 'HEAD')) {
+      url.hostname = 'www.onlycartalk.com';
+      return Response.redirect(url.toString(), 301);
+    }
     return env.ASSETS.fetch(request);
   },
 };

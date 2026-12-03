@@ -18,6 +18,7 @@
 
 - `/quote.html` 로 들어오면 `/quote` 로 정리된다 (`html_handling: auto-trailing-slash`). 쿼리(`?src=` 등)는 유지된다.
 - 없는 주소는 `site/404.html` 을 보여준다.
+- **대표 주소는 `https://www.onlycartalk.com`** (2026-12-03). `onlycartalk.com` 으로 들어온 GET 은 Worker 가 www 로 301 한다 (`run_worker_first: true`). 모든 페이지에 canonical(www) · `site/sitemap.xml` · `site/robots.txt`(Sitemap 줄) 를 둔다. 페이지를 추가하면 sitemap.xml 에도 넣을 것.
 - `_redirects` 에 `/quote → /quote.html` 같은 규칙을 넣으면 무한 리다이렉트가 난다. 넣지 말 것.
 
 ## 2. 도메인

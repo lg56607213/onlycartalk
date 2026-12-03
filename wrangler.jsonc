@@ -20,8 +20,9 @@
     // /quote.html 로 들어와도 /quote 로 정리해서 보여준다.
     "html_handling": "auto-trailing-slash",
 
-    // 견적 접수만 Worker 코드(src/index.js)가 받고, 나머지는 정적 파일 그대로.
-    "run_worker_first": ["/api/*"]
+    // 모든 요청을 Worker 가 먼저 받는다: 견적 접수(/api/quote) + onlycartalk.com → www 301.
+    // 나머지는 Worker 가 env.ASSETS 로 정적 파일을 그대로 돌려준다.
+    "run_worker_first": true
   },
 
   // 견적 신청 메일 — Cloudflare Email Routing 으로 발송한다.
