@@ -11,9 +11,9 @@ const MAX_BODY = 20000;      // 요청 본문 최대 크기(바이트)
 const MAX_DETAIL = 6000;     // 메일에 싣는 신청 내용 최대 길이
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/quote') return handleQuote(request, env, url);
+    if (url.pathname === '/api/quote') return handleQuote(request, env, url, ctx);
     // 검색엔진이 같은 페이지를 두 주소로 보지 않게 대표 주소(www)로 모은다.
     // 네이버 색인 · 광고 랜딩 · canonical 이 모두 www 다. API 는 건드리지 않는다.
     if (url.hostname === 'onlycartalk.com' && (request.method === 'GET' || request.method === 'HEAD')) {
@@ -31,7 +31,7 @@ function json(data, status = 200) {
   });
 }
 
-async function handleQuote(request, env, url) {
+async function handleQuote(request, env, url, ctx) {
   if (request.method !== 'POST') return json({ ok: false, error: 'POST 만 받습니다.' }, 405);
 
   // 다른 사이트에서 이 주소로 메일을 쏘지 못하게 한다
@@ -80,6 +80,7 @@ async function handleQuote(request, env, url) {
       html: mailHtml({ lowCredit, ray, reply, name, car, phone, kakao: oneLine(str(p.kakao_id, 30)) || '-', email: email || '-', detail }),
     });
     await env.MAILER.send(new EmailMessage(env.MAIL_FROM, env.MAIL_TO, raw));
+    if (ctx) ctx.waitUntil(forwardLead(request, env, p, lowCredit ? 'lowcredit' : ray ? 'ray' : 'quote'));
     return json({ ok: true });
   } catch (e) {
     console.error('견적 메일 발송 실패:', e && e.message ? e.message : e);
@@ -142,4 +143,26 @@ function buildMime({ from, fromName, to, replyTo, subject, html }) {
     'Content-Transfer-Encoding: base64',
   ];
   return headers.join('\r\n') + '\r\n\r\n' + body;
+}
+
+/* 마케팅 에이전트(marketagent.co.kr)에 문의 1건을 알린다. 광고비 대비 성과를 판단하는 근거가 된다.
+   이름·연락처는 보내지 않고 어느 광고·키워드로 들어왔는지만 보낸다. 실패해도 고객 접수에는 영향이 없다. */
+async function forwardLead(request, env, p, kind) {
+  if (!env.LEAD_API_URL || !env.LEAD_TOKEN) return;
+  const t = p && typeof p.track === 'object' && p.track ? p.track : {};
+  const ua = request.headers.get('User-Agent') || '';
+  try {
+    const res = await fetch(env.LEAD_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Lead-Token': env.LEAD_TOKEN },
+      body: JSON.stringify({
+        source: 'onlycartalk', kind,
+        keyword: str(t.keyword, 100), keywordId: str(t.keywordId, 50), query: str(t.query, 100),
+        media: str(t.media, 60), path: str(t.path, 200), device: /Mobi|Android|iPhone/i.test(ua) ? 'M' : 'P',
+      }),
+    });
+    if (!res.ok) console.error('문의 알림(마케팅 에이전트) 실패', res.status);
+  } catch (e) {
+    console.error('문의 알림(마케팅 에이전트) 연결 실패', e && e.message ? e.message : e);
+  }
 }

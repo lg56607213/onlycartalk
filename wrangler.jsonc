@@ -34,7 +34,9 @@
   "vars": {
     "MAIL_TO": "jdgp@jdgp.co.kr",
     "MAIL_FROM": "noti@onlycartalk.com",
-    "MAIL_FROM_NAME": "온니카톡 견적"
+    "MAIL_FROM_NAME": "온니카톡 견적",
+    // 견적이 들어오면 마케팅 에이전트에 알린다. 토큰은 `wrangler secret put LEAD_TOKEN` 으로 넣는다(저장소에 두지 않음).
+    "LEAD_API_URL": "https://www.marketagent.co.kr/api/public/leads"
   },
 
   "observability": {

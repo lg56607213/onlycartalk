@@ -460,7 +460,7 @@ async function sendQuote(params) {
   const res = await fetch("/api/quote", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(params)
+    body: JSON.stringify(Object.assign({}, params, { track: window.octLeadTrack ? octLeadTrack() : null }))
   });
   if (!res.ok) throw new Error("접수 실패: " + res.status);
 }

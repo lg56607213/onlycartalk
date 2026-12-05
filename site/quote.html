@@ -562,7 +562,7 @@ async function sendQuote(params) {
     const res = await fetch("/api/quote", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(params)
+      body: JSON.stringify(Object.assign({}, params, { track: window.octLeadTrack ? octLeadTrack() : null }))
     });
     if (res.ok) return "cloudflare";
     console.warn("견적 접수 API 실패:", res.status);
