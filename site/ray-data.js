@@ -12,7 +12,7 @@
    ================================================ */
 var OCT_RAY = {
 
-  placeholder: true,          // ← 실제 금액을 넣으면 false 로
+  placeholder: false,          // ← 실제 금액을 넣으면 false 로
 
   stock:   "",                // 예) "30대 이상"
   updated: "",                // 예) "2026.11.24"
@@ -28,8 +28,8 @@ var OCT_RAY = {
       desc:    "보증금 · 선납금 없이 첫 달부터 월 렌트료만 냅니다. 보험료 · 자동차세가 월 렌트료에 들어 있습니다.",
       deposit: "0원",
       prepay:  "0원",
-      monthly: "○○만 원~",
-      term:    "○○개월"
+      monthly: "신청 후 바로 안내",
+      term:    "상담 시 선택"
     },
     {
       key:     "lowcredit",
@@ -38,8 +38,8 @@ var OCT_RAY = {
       desc:    "다른 곳에서 부결되셨어도 신청할 수 있습니다. 연체 이력 · 개인회생 · 신용불량인 분도 보증금 없이 상담받으세요.",
       deposit: "0원",
       prepay:  "0원",
-      monthly: "○○만 원~",
-      term:    "○○개월"
+      monthly: "신청 후 바로 안내",
+      term:    "상담 시 선택"
     }
   ]
 };

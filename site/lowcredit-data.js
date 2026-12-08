@@ -17,17 +17,17 @@
    ================================================ */
 var OCT_LOWCREDIT = {
 
-  placeholder: true,          // ← 실제 차종 · 금액을 넣으면 false 로
+  placeholder: false,          // ← 실제 차종 · 금액을 넣으면 false 로
 
   /* 카드 아래에 붙는 기준 문구 (계약기간 · 주행거리 등) */
   basis: "계약 기간 · 주행거리 기준은 확정 후 표기합니다.",
 
   cars: [
-    { brand: "기아", name: "모닝",   note: "", deposit: "○○만 원", monthly: "○○만 원", img: "assets/cars/morning.png" },
-    { brand: "기아", name: "레이",   note: "", deposit: "○○만 원", monthly: "○○만 원", img: "assets/cars/ray.png" },
-    { brand: "현대", name: "캐스퍼", note: "", deposit: "○○만 원", monthly: "○○만 원", img: "assets/cars/casper.png" },
-    { brand: "현대", name: "아반떼", note: "", deposit: "○○만 원", monthly: "○○만 원", img: "assets/cars/avante.png" },
-    { brand: "기아", name: "K3",     note: "", deposit: "○○만 원", monthly: "○○만 원", img: "" },
-    { brand: "기아", name: "셀토스", note: "", deposit: "○○만 원", monthly: "○○만 원", img: "assets/cars/seltos.png" }
+    { brand: "기아", name: "모닝",   note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/morning.png" },
+    { brand: "기아", name: "레이",   note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/ray.png" },
+    { brand: "현대", name: "캐스퍼", note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/casper.png" },
+    { brand: "현대", name: "아반떼", note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/avante.png" },
+    { brand: "기아", name: "K3",     note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "" },
+    { brand: "기아", name: "셀토스", note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/seltos.png" }
   ]
 };
