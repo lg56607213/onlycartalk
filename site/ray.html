@@ -434,8 +434,10 @@
       '<dl>' +
         '<dt>보증금</dt><dd class="zero">' + esc(p.deposit) + '</dd>' +
         '<dt>선납금</dt><dd class="zero">' + esc(p.prepay) + '</dd>' +
-        '<dt>월 납입금</dt><dd>' + esc(p.monthly) + '</dd>' +
-        '<dt>계약 기간</dt><dd>' + esc(p.term) + '</dd>' +
+        (p.rates && p.rates.length
+          ? p.rates.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join("")
+          : '<dt>월 납입금</dt><dd>' + esc(p.monthly) + '</dd>' +
+            '<dt>계약 기간</dt><dd>' + esc(p.term) + '</dd>') +
       '</dl>' +
       '<div class="go"><a class="btn ' + (i === 1 ? 'btn-gold' : 'btn-navy') + '" href="#form" data-pick="' + esc(label) + '">' + esc(p.name) + ' 상담받기</a></div>' +
     '</div>';

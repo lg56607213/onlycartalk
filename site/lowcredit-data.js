@@ -24,7 +24,7 @@ var OCT_LOWCREDIT = {
 
   cars: [
     { brand: "기아", name: "모닝",   note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/morning.png" },
-    { brand: "기아", name: "레이",   note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/ray.png" },
+    { brand: "기아", name: "레이",   note: "", deposit: "0원", monthly: "월 46만 원~ (60개월)", img: "assets/cars/ray.png" },
     { brand: "현대", name: "캐스퍼", note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/casper.png" },
     { brand: "현대", name: "아반떼", note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "assets/cars/avante.png" },
     { brand: "기아", name: "K3",     note: "", deposit: "상담 시 안내", monthly: "상담 시 안내", img: "" },
