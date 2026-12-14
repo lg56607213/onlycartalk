@@ -10,144 +10,36 @@
 <meta property="og:title" content="온니카톡 | 견적은 오직 카톡으로">
 <meta property="og:description" content="전화 없이 카톡으로만 받는 장기렌트 · 리스 · 할부 견적.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://www.onlycartalk.com/assets/promo/ray-og-1200x630.png">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
-<style>
-  /* 상품 카드 — 홈에서는 요약만 */
-  .prod { display: block; position: relative; overflow: hidden; }
-  .prod .tag {
-    display: inline-block; padding: 4px 11px; border-radius: 100px;
-    background: #FFF7B8; color: #3C1E1E; font-size: 11.5px; font-weight: 800; margin-bottom: 13px;
-  }
-  .prod h3 { font-size: 19px; }
-  .prod .key {
-    margin-top: 16px; padding-top: 14px; border-top: 1px dashed #E5E8EE;
-    font-size: 13px; color: #191919; font-weight: 700;
-  }
-  .prod .key span { color: #8A94A6; font-weight: 500; }
-  .card .more { color: #191919; text-decoration: underline; text-underline-offset: 3px; }
-
-  /* 절차 */
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  @media (max-width: 860px) { .flow { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .flow { grid-template-columns: 1fr; } }
-  .flow-item { background: #fff; border: 1px solid #E5E8EE; border-radius: 14px; padding: 24px 20px; }
-  .flow-item .no {
-    width: 32px; height: 32px; border-radius: 9px; background: #F2C230; color: #191919;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 800; margin-bottom: 14px;
-  }
-  .flow-item h3 { font-size: 15.5px; font-weight: 800; color: #191919; margin-bottom: 7px; }
-  .flow-item p { font-size: 13px; color: #6B7280; line-height: 1.7; word-break: keep-all; }
-
-  /* 카톡 약속 */
-  .vow-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
-  @media (max-width: 860px) { .vow-grid { grid-template-columns: 1fr; gap: 30px; } }
-  .vow-grid h2 { font-size: 27px; font-weight: 800; line-height: 1.35; margin-bottom: 16px; word-break: keep-all; }
-  .vow-grid h2 em { color: #F2C230; font-style: normal; }
-  .vow-grid > div > p { font-size: 15px; color: #B9BDC6; line-height: 1.85; margin-bottom: 24px; word-break: keep-all; }
-  .vow-list { display: grid; gap: 10px; }
-  .vow-item {
-    display: flex; gap: 13px; align-items: flex-start;
-    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-    border-radius: 11px; padding: 15px 17px;
-  }
-  .vow-item .ck { color: #F2C230; font-weight: 800; flex-shrink: 0; }
-  .vow-item b { display: block; font-size: 14.5px; color: #fff; margin-bottom: 3px; }
-  .vow-item span { font-size: 13px; color: #9AA1AD; line-height: 1.7; word-break: keep-all; }
-  @media (max-width: 600px) { .vow-grid h2 { font-size: 22px; } }
-
-  /* 히어로 */
-  .hero { background: #191919; color: #fff; }
-  .hero-in { display: grid; grid-template-columns: 1.150fr .85fr; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
-  .hero h1 { font-size: 44px; font-weight: 800; line-height: 1.24; letter-spacing: -.035em; word-break: keep-all; }
-  .hero h1 em { font-style: normal; color: #F2C230; }
-  .hero-copy > p { margin: 18px 0 28px; font-size: 16.500px; line-height: 1.8; color: #B9BDC6; max-width: 30em; word-break: keep-all; }
-  .hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13.500px; color: #9AA1AD; }
-  .hero-facts li::before { content: "—"; margin-right: 8px; color: #5E6570; }
-  @media (max-width: 900px) {
-    .hero-in { grid-template-columns: 1fr; gap: 36px; padding-top: 44px; padding-bottom: 48px; }
-    .hero h1 { font-size: 31px; }
-    .hero-copy > p { font-size: 15px; }
-  }
-
-  /* 입구 두 개 — 신차 견적 / 저신용자 전용 */
-  .entry { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 560px; }
-  .entry-item {
-    display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 17px; border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.35); color: #fff; transition: .15s;
-  }
-  .entry-item b { font-size: 16px; font-weight: 800; word-break: keep-all; line-height: 1.35; }
-  .entry-item b::after { content: " →"; }
-  .entry-item span { font-size: 12.5px; line-height: 1.6; color: #B9BDC6; word-break: keep-all; }
-  .entry-item:hover { border-color: #F2C230; }
-  .entry-item:hover b { color: #F2C230; }
-  .entry-item.main { background: #F2C230; border-color: #F2C230; color: #191919; }
-  .entry-item.main span { color: #4A3F12; }
-  .entry-item.main:hover { background: #E3B01E; }
-  .entry-item.main:hover b { color: #191919; }
-  @media (max-width: 480px) { .entry { grid-template-columns: 1fr; } }
-
-  /* 카톡 예시 */
-  .chat { background: #B2C7DA; border-radius: 18px; padding: 0 14px 18px; display: flex; flex-direction: column; gap: 8px; max-width: 380px; width: 100%; justify-self: end; }
-  .chat-top { display: flex; align-items: center; gap: 8px; margin: 0 -14px 6px; padding: 12px 14px; background: rgba(255,255,255,.35); border-radius: 18px 18px 0 0; font-size: 14px; font-weight: 700; color: #191919; }
-  .chat-top span { margin-left: auto; font-size: 11.500px; font-weight: 600; color: #4B5A6A; }
-  .msg { align-self: flex-start; max-width: 82%; background: #fff; color: #191919; border-radius: 4px 14px 14px 14px; padding: 9px 12px; font-size: 13.500px; line-height: 1.55; word-break: keep-all; }
-  .msg.me { align-self: flex-end; background: #F2C230; border-radius: 14px 4px 14px 14px; }
-  .msg.quote { width: 82%; padding: 12px 13px; }
-  .msg.quote b { display: block; font-size: 13.500px; margin-bottom: 8px; }
-  .msg.quote dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding: 8px 0; border-top: 1px solid #ECEEF1; border-bottom: 1px solid #ECEEF1; }
-  .msg.quote dt { color: #6B7280; }
-  .msg.quote dd { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .msg.quote small { display: block; margin-top: 7px; font-size: 11.500px; color: #8A94A6; }
-  @media (max-width: 900px) { .chat { justify-self: start; } }
-
-  /* 고객 유형 */
-  .who { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #DDE1E8; border-radius: 14px; background: #fff; overflow: hidden; }
-  .who-item { display: flex; flex-direction: column; padding: 28px 26px 24px; transition: background .15s; }
-  .who-item + .who-item { border-left: 1px solid #E5E8EE; }
-  .who-item:hover { background: #FFFDF0; }
-  .who-item h3 { font-size: 21px; font-weight: 800; color: #191919; letter-spacing: -.02em; margin-bottom: 10px; }
-  .who-item p { font-size: 14px; color: #4B5563; line-height: 1.8; word-break: keep-all; margin-bottom: 18px; }
-  .who-item dl { margin-top: auto; padding-top: 14px; border-top: 1px solid #ECEEF1; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; }
-  .who-item dt { color: #8A94A6; white-space: nowrap; }
-  .who-item dd { color: #191919; font-weight: 600; word-break: keep-all; }
-  .who-item .go { margin-top: 20px; font-size: 14px; font-weight: 800; color: #191919; text-decoration: underline; text-decoration-color: #F2C230; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-  .who-note { margin-top: 14px; font-size: 12.500px; color: #8A94A6; line-height: 1.7; }
-  @media (max-width: 860px) {
-    .who { grid-template-columns: 1fr; }
-    .who-item + .who-item { border-left: 0; border-top: 1px solid #E5E8EE; }
-    .who-item { padding: 24px 20px 22px; }
-  }
-
-  .sec-head { text-align: left; }
-  .sec-head p { max-width: 36em; }
-  .vow-item .ck { font-variant-numeric: tabular-nums; min-width: 14px; }
-  /* 레이 즉시출고 프로모션 배너 */
-  .ray-bn-sec { padding: 28px 0 4px; background: #fff; }
-  .ray-bn {
-    display: grid; grid-template-columns: 240px 1fr auto; gap: 28px; align-items: center;
-    padding: 20px 30px 20px 18px; border-radius: 18px;
-    background: linear-gradient(100deg, #FFF3B0 0%, #FFFBD6 55%, #fff 100%);
-    border: 1px solid #F2E48A; transition: border-color .15s, transform .15s;
-  }
-  .ray-bn:hover { border-color: #191919; transform: translateY(-1px); }
-  .ray-bn img { width: 100%; }
-  .ray-bn .t { display: inline-block; padding: 4px 11px; border-radius: 100px; background: #191919; color: #F2C230; font-size: 12px; font-weight: 800; margin-bottom: 9px; }
-  .ray-bn h2 { font-size: 25px; font-weight: 900; color: #191919; letter-spacing: -.03em; line-height: 1.3; word-break: keep-all; }
-  .ray-bn h2 em { font-style: normal; background: linear-gradient(transparent 58%, #F2C230 58%); }
-  .ray-bn p { margin-top: 7px; font-size: 14px; color: #4A3F12; line-height: 1.65; word-break: keep-all; }
-  .ray-bn .go { padding: 14px 22px; border-radius: 10px; background: #191919; color: #F2C230; font-size: 15px; font-weight: 800; white-space: nowrap; }
-  @media (max-width: 860px) {
-    .ray-bn { grid-template-columns: 120px 1fr; gap: 14px; padding: 16px 16px 16px 10px; }
-    .ray-bn h2 { font-size: 18px; }
-    .ray-bn p { font-size: 12.5px; }
-    .ray-bn .go { grid-column: 1 / -1; text-align: center; }
-  }
-</style>
+<link rel="stylesheet" href="assets/home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "정말 전화가 오지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 남겨주신 휴대폰 번호는 카카오톡으로 견적서를 보내는 데만 씁니다. 저희가 먼저 전화드리는 일은 없습니다."}},
+    {"@type": "Question", "name": "견적을 받는 데 비용이 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "견적은 무료입니다. 비교만 하시고 계약하지 않으셔도 됩니다."}},
+    {"@type": "Question", "name": "장기렌트와 리스 중 어느 쪽이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "보험과 세금까지 한 번에 맡기고 싶으면 장기렌트, 일반 번호판으로 타면서 만기에 반납 · 연장 · 인수를 고르고 싶으면 리스가 맞습니다. 견적 화면에서 추천받기를 고르시면 세 방식을 나란히 비교해 보내드립니다."}},
+    {"@type": "Question", "name": "신용점수가 낮아도 신청할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "저신용자 상품은 운전면허증만 있으면 신청하실 수 있습니다. 연체 이력, 개인회생, 신용불량인 분도 상담받으실 수 있습니다."}},
+    {"@type": "Question", "name": "견적은 언제 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "영업일 기준 1일 이내에 카카오톡으로 보내드립니다."}},
+    {"@type": "Question", "name": "약정 주행거리를 넘기면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "장기렌트와 리스는 만기 때 초과한 거리만큼 km당 정산 비용이 발생합니다. 평소 주행거리에 맞춰 약정을 잡는 것이 좋습니다."}}
+  ]
+}
+</script>
 </head>
 <body class="has-bar">
+
+<div class="topline">
+  <div class="wrap">
+    <span><b>(주)제이디엔드</b> 운영</span>
+    <span>견적 비용 0원</span>
+    <span class="tl-hide">영업일 1일 이내 카톡 회신</span>
+    <a class="tl-r" href="#faq">자주 묻는 질문</a>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap hd">
@@ -164,30 +56,178 @@
   </div>
 </header>
 
-<!-- ===== 히어로 ===== -->
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <h1>신차 견적,<br>전화 말고 <em>카톡으로</em> 받으세요</h1>
-      <p>차량과 조건을 고르고 휴대폰 번호만 남기면 됩니다. 견적서는 카카오톡으로 보내드리고, 저희가 먼저 전화하지 않습니다.</p>
-      <div class="entry">
-        <a class="entry-item main" href="quote.html">
-          <b>신차 견적 받기</b>
-          <span>현대 · 기아 전 차종 · 장기렌트 · 리스 · 할부</span>
-        </a>
-        <a class="entry-item" href="lowcredit.html">
-          <b>저신용자 전용 차량 추천받기</b>
-          <span>면허증만 있으면 가능 · 연체 · 개인회생 · 신불자 신청 가능</span>
-        </a>
+<!-- ===== 히어로 + 빠른 견적 ===== -->
+<section class="hx">
+  <div class="wrap hx-in">
+    <div>
+      <h1>장기렌트 · 리스 견적,<br><em>카톡으로</em> 비교하고 고르세요</h1>
+      <p class="hx-sub">차와 조건을 고르고 휴대폰 번호만 남기면 됩니다. 견적서는 카카오톡으로 보내고, 먼저 전화하지 않습니다.</p>
+      <div class="hx-cta">
+        <a class="p" href="#picker">차량 보러 가기</a>
+        <a class="s" href="lowcredit.html">저신용자 전용 상담</a>
       </div>
-      <ul class="hero-facts">
-        <li>현대 · 기아 전 차종</li>
-        <li>법인 · 개인사업자 · 개인</li>
-        <li>영업일 1일 이내 회신</li>
-      </ul>
     </div>
 
-    <div class="chat" role="img" aria-label="카카오톡으로 견적을 주고받는 예시 화면">
+    <form class="qf" id="qf" action="quote.html" onsubmit="return false">
+      <div class="qf-h"><b>빠른 견적</b><span>필요한 것만 고르세요</span></div>
+      <div class="seg" role="group" aria-label="상품 종류" id="qfProd">
+        <button type="button" data-v="장기렌트" aria-pressed="true">장기렌트</button>
+        <button type="button" data-v="리스" aria-pressed="false">리스</button>
+        <button type="button" data-v="할부" aria-pressed="false">할부</button>
+        <button type="button" data-v="추천받기" aria-pressed="false">추천받기</button>
+      </div>
+      <div class="qf-row">
+        <div><label for="qfBrand">제조사</label><select id="qfBrand"></select></div>
+        <div><label for="qfTerm">계약 기간</label>
+          <select id="qfTerm">
+            <option value="">미정</option>
+            <option>36개월</option>
+            <option selected>48개월</option>
+            <option>60개월</option>
+          </select>
+        </div>
+      </div>
+      <div><label for="qfModel">차종</label><select id="qfModel"></select></div>
+      <div class="qf-car empty" id="qfCar" aria-live="polite">차종을 고르면 사진과 시작 가격이 나옵니다.</div>
+      <button type="button" class="qf-go" id="qfGo">이 조건으로 카톡 견적 받기</button>
+      <p class="qf-note">다음 화면에서 트림 · 옵션 · 선납금을 마저 고릅니다.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== 신뢰 지표 ===== -->
+<section class="proof" aria-label="온니카톡 한눈에">
+  <div class="wrap proof-in">
+    <div class="proof-item"><b id="pfModels">0<small>종</small></b><span>현대 · 기아 견적 가능 차종</span></div>
+    <div class="proof-item"><b id="pfTrims">0<small>개</small></b><span>제조사 가격표 기준 트림</span></div>
+    <div class="proof-item"><b>0<small>원</small></b><span>견적 비용 · 계약 의무 없음</span></div>
+    <div class="proof-item"><b>1<small>영업일</small></b><span>안에 카톡으로 견적 도착</span></div>
+  </div>
+</section>
+
+<!-- ===== 즉시출고 특가 ===== -->
+<section class="hsec" id="deal" style="scroll-margin-top:64px">
+  <div class="wrap">
+    <div class="hhead row rv">
+      <div>
+        <h2>지금 바로 출고되는 차</h2>
+        <p>보증금 · 선납금 없이 월 렌트료만 내는 레이 장기렌트입니다. 금액은 실제 계약 기준입니다.</p>
+      </div>
+      <a class="lnk" href="ray.html">레이 상품 자세히 보기</a>
+    </div>
+    <div class="deal rv" id="dealBox">
+      <div class="deal-vis">
+        <span class="t">레이 즉시출고</span>
+        <h3>보증금 0원, 선납금 0원</h3>
+        <p>운전면허증만 있으면 신청할 수 있습니다. 저신용자 전용 조건도 따로 있습니다.</p>
+        <img src="assets/cars/ray-cut.png" alt="기아 레이" width="330" height="225" loading="lazy">
+      </div>
+      <!-- 상품 카드는 ray-data.js 로 그린다 -->
+    </div>
+    <p class="deal-basis" id="dealBasis"></p>
+  </div>
+</section>
+
+<!-- ===== 내 차 선택하기 ===== -->
+<section class="picker" id="picker" style="scroll-margin-top:64px">
+  <div class="wrap">
+
+    <div class="picker-head">
+      <h2>내 차 선택하기</h2>
+      <div class="picker-search">
+        <input type="search" id="carSearch" placeholder="차량명을 검색해 보세요 ex)그랜저, 쏘렌토, EV3" aria-label="차량 검색">
+        <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="7" cy="7" r="4.500"/><path d="M10.500 10.500L14 14"/></svg>
+      </div>
+    </div>
+
+    <div class="tabs" id="carTabs" role="tablist"></div>
+    <div class="pk-tools">
+      <div class="brands" id="carBrands"></div>
+      <span class="div" aria-hidden="true"></span>
+      <div class="bands" id="carBands" role="group" aria-label="차량가"></div>
+      <select id="carSort" aria-label="정렬">
+        <option value="rec">추천순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="high">높은 가격순</option>
+      </select>
+    </div>
+
+    <p class="car-count" id="carCount"></p>
+    <div class="car-grid" id="carGrid"></div>
+    <div class="car-more" id="carMore" style="display:none">
+      <button type="button" id="carMoreBtn">차량 더보기</button>
+    </div>
+
+    <p style="margin-top:22px;text-align:center;font-size:13px;color:#6B7280;line-height:1.7">
+      찾는 차가 없나요? 수입차 · 다른 브랜드는 견적 화면에서 <b style="color:#374151">직접 입력</b>을 고르고 차종을 적어 주세요.
+    </p>
+
+  </div>
+</section>
+
+<!-- ===== 상품 비교 ===== -->
+<section class="hsec" id="compare" style="scroll-margin-top:64px">
+  <div class="wrap">
+    <div class="hhead rv">
+      <h2>장기렌트 · 리스 · 할부, 무엇이 다를까요</h2>
+      <p>가장 큰 차이는 차량 명의와 보험 · 세금을 누가 챙기느냐입니다.</p>
+    </div>
+    <div class="tbl-scroll rv">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">장기렌트<small>관리가 가장 편함</small></th><th scope="col">리스<small>일반 번호판</small></th><th scope="col">할부<small>처음부터 내 명의</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">차량 명의</th><td>렌트사</td><td>리스사</td><td>고객 본인</td></tr>
+          <tr><th scope="row">번호판</th><td>하 · 허 · 호</td><td>일반 번호판</td><td>일반 번호판</td></tr>
+          <tr><th scope="row">보험 · 자동차세</th><td>월 대여료에 포함</td><td>보험 본인 가입, 세금은 상품별</td><td>모두 본인 부담</td></tr>
+          <tr><th scope="row">초기 비용</th><td>선납금 · 보증금 조정</td><td>선납금 · 보증금 조정</td><td>선수금 + 취득세 등</td></tr>
+          <tr><th scope="row">주행거리 약정</th><td>있음</td><td>있음</td><td>없음</td></tr>
+          <tr><th scope="row">만기</th><td>반납 또는 인수</td><td>반납 · 연장 · 인수</td><td>완납 시 종료</td></tr>
+          <tr class="fit"><th scope="row">이런 분께</th><td>보험 · 세금 · 관리를 한 번에 맡기고 싶은 분</td><td>일반 번호판으로 타고 만기에 고르고 싶은 분</td><td>오래 타고 내 자산으로 남길 분</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cmp-foot">
+      <p>일반적인 구성 기준입니다. 실제 포함 항목은 금융사 · 렌트사 상품에 따라 다르며, 견적서에 선택하신 조건 기준으로 정확히 적어 드립니다.</p>
+      <a href="quote.html?prod=%EC%B6%94%EC%B2%9C%EB%B0%9B%EA%B8%B0">세 방식 비교 견적 받기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 월 납입금이 정해지는 기준 ===== -->
+<section class="hsec tint">
+  <div class="wrap">
+    <div class="hhead rv">
+      <h2>월 납입금은 다섯 가지로 정해집니다</h2>
+      <p>같은 차라도 조합에 따라 금액이 크게 달라집니다. 정하지 못한 항목은 「미정」으로 두면 대표 조합으로 나눠 보내드립니다.</p>
+    </div>
+    <div class="fx rv">
+      <div class="fx-item"><span class="k">초기 비용</span><h3>선납금</h3><div class="opt">0 · 10 · 20 · 30%</div><p>계약할 때 미리 내는 돈입니다. 만기에 돌려받지 않습니다.</p><div class="dir">많이 낼수록 월 납입금 ↓</div></div>
+      <div class="fx-item"><span class="k">초기 비용</span><h3>보증금</h3><div class="opt">0 · 10 · 20 · 30%</div><p>만기에 정산 후 돌려받습니다. 심사 결과에 따라 요구 비율이 달라집니다.</p><div class="dir">많이 낼수록 월 납입금 ↓</div></div>
+      <div class="fx-item"><span class="k">기간</span><h3>계약 기간</h3><div class="opt">24 · 36 · 48 · 60개월</div><p>기간이 길면 월 금액은 내려가지만 총 납입액은 늘어납니다.</p><div class="dir">길수록 월 납입금 ↓</div></div>
+      <div class="fx-item"><span class="k">약정</span><h3>연간 주행거리</h3><div class="opt">연 1만 · 2만 · 3만km</div><p>약정을 넘기면 km당 정산 비용이 붙습니다. 평소 거리에 맞추세요.</p><div class="dir">짧을수록 월 납입금 ↓</div></div>
+      <div class="fx-item"><span class="k">선택</span><h3>정비 서비스</h3><div class="opt">미포함 · 포함</div><p>엔진오일 등 소모품 교체를 월 납입금에 묶을 수 있습니다.</p><div class="dir">포함하면 관리가 편해짐</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 이용 방법 ===== -->
+<section class="hsec" id="how" style="scroll-margin-top:64px">
+  <div class="wrap how">
+    <div class="rv">
+      <div class="hhead">
+        <h2>카톡 견적, 이렇게 받습니다</h2>
+        <p>차량을 고르는 데 1분, 나머지는 카톡으로 이어집니다.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>차량 · 조건 선택 <span class="tm">1분</span></h3><p>트림 · 옵션 · 색상과 계약 조건을 고릅니다. 정하지 못한 항목은 「미정」으로 두셔도 됩니다.</p></li>
+        <li><h3>휴대폰 번호 입력</h3><p>휴대폰 번호만 있으면 됩니다. 카톡 ID와 이메일은 선택이고, 전화는 드리지 않습니다.</p></li>
+        <li><h3>카톡으로 견적서 도착 <span class="tm">영업일 1일 이내</span></h3><p>조건별 월 납입금을 정리해 카카오톡으로 보내드립니다.</p></li>
+        <li><h3>카톡으로 상담 · 계약</h3><p>조건 조정, 서류 안내, 계약 진행까지 카톡 대화로 이어갑니다.</p></li>
+      </ol>
+    </div>
+    <div class="chat rv" role="img" aria-label="카카오톡으로 견적을 주고받는 예시 화면">
       <div class="chat-top"><img src="assets/logo-mark.svg" alt="" width="22" height="22">온니카톡<span>예시 화면</span></div>
       <div class="msg me">쏘렌토 하이브리드 견적 부탁드려요</div>
       <div class="msg">안녕하세요. 남겨주신 조건으로 정리했습니다.</div>
@@ -206,98 +246,14 @@
   </div>
 </section>
 
-<!-- ===== 카톡 전용 약속 ===== -->
-<section class="no-call">
-  <div class="wrap no-call-in">
-    <div class="nc-txt">
-      <b>전화도, 방문도 없이 <em>카톡 하나로</em> 끝냅니다</b>
-      <span>견적서는 카카오톡으로만 보내드립니다. 먼저 전화드리는 일은 없고, 계약을 원하실 때 카톡으로 말씀해 주시면 그때 진행합니다.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 레이 즉시출고 프로모션 배너 ===== -->
-<section class="ray-bn-sec">
-  <div class="wrap">
-    <a class="ray-bn" href="ray.html">
-      <img src="assets/cars/ray-cut.png" alt="기아 레이" width="240" height="164">
-      <div>
-        <span class="t">레이 즉시출고 · 물량 확보</span>
-        <h2>보증금 <em>0원</em> · 선납금 <em>0원</em>, 레이 바로 출고</h2>
-        <p><b>운전면허증만 있으면 누구나</b> · 무심사 · 완전 무보증 장기렌트. 저신용자도 가능합니다 (연체 · 개인회생 · 신불자 상담 가능)</p>
-      </div>
-      <span class="go">레이 상담받기 →</span>
-    </a>
-  </div>
-</section>
-
-<!-- ===== 내 차 선택하기 ===== -->
-<section class="picker" id="picker" style="scroll-margin-top:64px">
-  <div class="wrap">
-
-    <div class="picker-head">
-      <h2>내 차 선택하기</h2>
-      <div class="picker-search">
-        <input type="search" id="carSearch" placeholder="차량명을 검색해 보세요 ex)그랜저, 쏘렌토, EV3" aria-label="차량 검색">
-        <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="7" cy="7" r="4.500"/><path d="M10.500 10.500L14 14"/></svg>
-      </div>
-    </div>
-
-    <div class="tabs" id="carTabs" role="tablist"></div>
-    <div class="brands" id="carBrands"></div>
-
-    <div class="car-grid" id="carGrid"></div>
-    <div class="car-more" id="carMore" style="display:none">
-      <button type="button" id="carMoreBtn">차량 더보기</button>
-    </div>
-
-    <p style="margin-top:22px;text-align:center;font-size:13px;color:#8A94A6;line-height:1.7">
-      찾는 차가 없나요? 수입차 · 다른 브랜드는 견적 화면에서 <b style="color:#4B5563">직접 입력</b>을 고르고 차종을 적어 주세요.
-    </p>
-
-  </div>
-</section>
-
-<!-- ===== 이용 방법 ===== -->
-<section class="sec" id="how" style="scroll-margin-top:64px">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>카톡 견적, 이렇게 받습니다</h2>
-      <p>차량을 고르는 데 1분, 나머지는 카톡으로 이어집니다.</p>
-    </div>
-    <div class="flow">
-      <div class="flow-item">
-        <div class="no">1</div>
-        <h3>차량 · 조건 선택</h3>
-        <p>트림 · 옵션 · 색상과 계약 조건을 고릅니다. 정하지 못한 항목은 「미정」으로 두셔도 됩니다.</p>
-      </div>
-      <div class="flow-item">
-        <div class="no">2</div>
-        <h3>연락처 입력</h3>
-        <p>휴대폰 번호만 있으면 됩니다. 카톡 ID와 이메일은 선택이고, 전화는 드리지 않습니다.</p>
-      </div>
-      <div class="flow-item">
-        <div class="no">3</div>
-        <h3>카톡으로 견적서 도착</h3>
-        <p>영업일 1일 이내에 조건별 월 납입금을 정리해 카카오톡으로 보내드립니다.</p>
-      </div>
-      <div class="flow-item">
-        <div class="no">4</div>
-        <h3>카톡으로 상담 · 계약</h3>
-        <p>조건 조정, 서류 안내, 계약 진행까지 카톡 대화로 이어갑니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== 고객 유형 ===== -->
-<section class="sec tint" id="who" style="scroll-margin-top:64px">
+<section class="hsec tint" id="who" style="scroll-margin-top:64px">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="hhead rv">
       <h2>법인 · 개인사업자 · 개인 모두 받습니다</h2>
       <p>고객 구분에 따라 가능한 상품과 필요한 서류가 달라집니다. 해당하는 쪽을 누르면 그 조건으로 견적이 시작됩니다.</p>
     </div>
-    <div class="who">
+    <div class="who rv">
       <a class="who-item" href="quote.html?type=%EB%B2%95%EC%9D%B8">
         <h3>법인</h3>
         <p>법인 명의로 계약합니다. 여러 대를 한꺼번에 알아보실 때는 추가 옵션 단계의 직접 입력란에 대수를 적어 주세요.</p>
@@ -331,69 +287,43 @@
 </section>
 
 <!-- ===== 왜 카톡만 ===== -->
-<section class="sec dark">
+<section class="vow">
   <div class="wrap vow-grid">
     <div>
       <h2>왜 <em>카톡으로만</em> 할까요</h2>
-      <p>
-        견적 한 번 알아봤다가 며칠씩 걸려오는 전화에 시달린 경험, 한 번쯤 있으실 겁니다.
-        온니카톡은 그 과정을 없앴습니다. 글로 남으니 조건을 다시 확인하기도 쉽습니다.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="quote.html">카톡 견적 받기</a>
+      <p>견적 한 번 알아봤다가 며칠씩 걸려오는 전화에 시달린 경험, 한 번쯤 있으실 겁니다. 온니카톡은 그 과정을 없앴습니다. 글로 남으니 조건을 다시 확인하기도 쉽습니다.</p>
+      <div class="btn-row" style="margin-top:22px">
         <a class="btn btn-line" href="#" data-kakao="chat" hidden>카톡 채널로 문의</a>
       </div>
     </div>
     <div class="vow-list">
-      <div class="vow-item">
-        <span class="ck">1</span>
-        <div><b>먼저 전화하지 않습니다</b><span>남겨주신 번호는 카톡 견적을 보내는 데만 씁니다</span></div>
-      </div>
-      <div class="vow-item">
-        <span class="ck">2</span>
-        <div><b>견적이 글로 남습니다</b><span>조건과 금액을 언제든 다시 열어 보고 비교할 수 있습니다</span></div>
-      </div>
-      <div class="vow-item">
-        <span class="ck">3</span>
-        <div><b>편한 시간에 답하시면 됩니다</b><span>근무 중이거나 늦은 시간이어도 부담이 없습니다</span></div>
-      </div>
-      <div class="vow-item">
-        <span class="ck">4</span>
-        <div><b>비교만 하셔도 됩니다</b><span>견적에 비용을 받지 않고, 계약하지 않으셔도 됩니다</span></div>
-      </div>
+      <div class="vow-item"><b>먼저 전화하지 않습니다</b><span>남겨주신 번호는 카톡 견적을 보내는 데만 씁니다</span></div>
+      <div class="vow-item"><b>견적이 글로 남습니다</b><span>조건과 금액을 언제든 다시 열어 보고 비교할 수 있습니다</span></div>
+      <div class="vow-item"><b>편한 시간에 답하시면 됩니다</b><span>근무 중이거나 늦은 시간이어도 부담이 없습니다</span></div>
+      <div class="vow-item"><b>비교만 하셔도 됩니다</b><span>견적에 비용을 받지 않고, 계약하지 않으셔도 됩니다</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===== 상품 ===== -->
-<section class="sec tint">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>어떤 방식이 맞을까요</h2>
-      <p>차량 명의와 비용 처리 방식이 다릅니다. 모르시면 견적 때 「추천받기」를 고르세요.</p>
+<!-- ===== 자주 묻는 질문 ===== -->
+<section class="hsec" id="faq" style="scroll-margin-top:64px">
+  <div class="wrap faq-wrap">
+    <div class="hhead">
+      <h2>자주 묻는 질문</h2>
+      <p>더 궁금한 점은 견적 신청 때 요청사항에 적어 주시면 카톡으로 답해 드립니다.</p>
+      <a href="quote.html">카톡 견적 받기</a>
     </div>
-    <div class="grid g3">
-      <a class="card prod" href="products.html#rent">
-        <span class="tag">관리가 가장 편함</span>
-        <h3>장기렌트</h3>
-        <p>보험과 세금이 월 대여료에 포함됩니다. 차량은 렌트사 명의로, 하 · 허 · 호 번호판을 답니다.</p>
-        <div class="key">보험 · 자동차세 포함 <span>· 초기 비용 적음</span></div>
-        <span class="more">자세히 보기 →</span>
-      </a>
-      <a class="card prod" href="products.html#lease">
-        <span class="tag">일반 번호판</span>
-        <h3>리스</h3>
-        <p>리스사 명의의 차량을 일반 번호판으로 이용합니다. 만기에 반납 · 연장 · 인수를 고를 수 있습니다.</p>
-        <div class="key">만기 선택권 <span>· 보험은 본인 가입</span></div>
-        <span class="more">자세히 보기 →</span>
-      </a>
-      <a class="card prod" href="products.html#installment">
-        <span class="tag">처음부터 내 명의</span>
-        <h3>할부</h3>
-        <p>출고 시점부터 차량이 본인 명의가 됩니다. 원금과 이자를 나누어 납입하고 완납하면 끝입니다.</p>
-        <div class="key">즉시 소유 <span>· 주행거리 제한 없음</span></div>
-        <span class="more">자세히 보기 →</span>
-      </a>
+    <div class="faq">
+      <details><summary>정말 전화가 오지 않나요?</summary><div class="a">네. 남겨주신 휴대폰 번호는 카카오톡으로 견적서를 보내는 데만 씁니다. 저희가 먼저 전화드리는 일은 없고, 계약을 원하실 때 카톡으로 말씀해 주시면 그때 진행합니다.</div></details>
+      <details><summary>견적을 받는 데 비용이 드나요?</summary><div class="a">견적은 무료입니다. 비교만 하시고 계약하지 않으셔도 됩니다.</div></details>
+      <details><summary>장기렌트와 리스 중 어느 쪽이 유리한가요?</summary><div class="a">보험과 세금까지 한 번에 맡기고 싶으면 장기렌트, 일반 번호판으로 타면서 만기에 반납 · 연장 · 인수를 고르고 싶으면 리스가 맞습니다. 견적 화면의 상품 종류에서 「추천받기」를 고르시면 세 방식을 나란히 비교해 보내드립니다.</div></details>
+      <details><summary>신용점수가 낮아도 신청할 수 있나요?</summary><div class="a">저신용자 상품은 운전면허증만 있으면 신청하실 수 있습니다. 연체 이력, 개인회생, 신용불량인 분도 상담받으실 수 있습니다. <a href="lowcredit.html" style="text-decoration:underline">저신용자 전용 페이지</a>에서 바로 접수하세요.</div></details>
+      <details><summary>견적은 언제 받을 수 있나요?</summary><div class="a">영업일 기준 1일 이내에 카카오톡으로 보내드립니다. 카톡 ID를 남기지 않으셔도 휴대폰 번호로 보내드립니다.</div></details>
+      <details><summary>선납금 · 보증금은 꼭 내야 하나요?</summary><div class="a">0%부터 고르실 수 있습니다. 다만 보증금은 심사 결과에 따라 요구 비율이 달라질 수 있습니다. 레이 즉시출고 상품은 보증금 · 선납금 모두 0원입니다.</div></details>
+      <details><summary>약정 주행거리를 넘기면 어떻게 되나요?</summary><div class="a">장기렌트와 리스는 만기 때 초과한 거리만큼 km당 정산 비용이 발생합니다. 평소 주행거리에 맞춰 약정을 잡는 것이 좋습니다. 할부는 주행거리 제한이 없습니다.</div></details>
+      <details><summary>중간에 해지할 수 있나요?</summary><div class="a">장기렌트와 리스는 중도 해지 시 위약금이 발생합니다. 할부는 남은 금액을 한 번에 갚으면 끝납니다. 위약금 기준은 견적서에 함께 안내해 드립니다.</div></details>
+      <details><summary>사업자 · 법인 비용 처리는 어떻게 되나요?</summary><div class="a">계약 형태와 회사 상황에 따라 달라집니다. 업무용 승용차의 손금 인정 범위와 부가세 처리는 담당 세무사와 확인하시는 것이 정확합니다. 온니카톡은 계약 구조와 비용을 비교해 드립니다.</div></details>
+      <details><summary>수입차나 다른 브랜드도 되나요?</summary><div class="a">네. 견적 화면의 제조사에서 「직접 입력」을 고르고 차종을 적어 주시면 견적을 보내드립니다.</div></details>
     </div>
   </div>
 </section>
@@ -405,7 +335,7 @@
     <p>차량과 조건만 선택하시면 됩니다. 전화는 드리지 않습니다.</p>
     <div class="btn-row center">
       <a class="btn btn-gold" href="quote.html">카톡 견적 받기</a>
-      <a class="btn btn-line" href="lowcredit.html">저신용자 전용 차량 추천받기</a>
+      <a class="btn btn-line" href="lowcredit.html">저신용자 전용 상담</a>
     </div>
   </div>
 </section>
@@ -423,6 +353,7 @@
         <a href="ray.html">레이 즉시출고</a>
         <a href="lowcredit.html">저신용자 전용</a>
         <a href="index.html#how">이용 방법</a>
+        <a href="index.html#faq">자주 묻는 질문</a>
         <a href="quote.html">카톡 견적 받기</a>
       </nav>
     </div>
@@ -435,6 +366,16 @@
   </div>
 </footer>
 
+<!-- 오른쪽 빠른 메뉴 (넓은 화면) -->
+<nav class="qm" aria-label="빠른 메뉴">
+  <a class="main" href="quote.html">카톡<br>견적</a>
+  <a href="#deal">즉시<br>출고</a>
+  <a href="lowcredit.html">저신용<br>전용</a>
+  <a href="#compare">상품<br>비교</a>
+  <a href="#faq">자주 묻는<br>질문</a>
+  <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">맨 위로</a>
+</nav>
+
 <!-- 모바일 하단 고정 -->
 <div class="mobile-bar">
   <a class="tel" href="#" data-kakao="chat" hidden>카톡 문의</a>
@@ -444,23 +385,12 @@
 <div class="toast" id="toast"></div>
 
 <script src="car-data.js"></script>
+<script src="ray-data.js"></script>
 <script src="assets/catalog.js"></script>
 <script src="assets/site.js"></script>
 <script>
-/* ================================================
-   내 차 선택하기
-   ================================================ */
+/* 공통: 사진 없는 차 실루엣 */
 (function () {
-  var ALL = buildCatalog();
-  var PAGE = 12;                      // 한 번에 보여줄 카드 수
-  var state = { tab: 'all', brand: '전체', q: '', shown: PAGE };
-
-  var elGrid   = document.getElementById('carGrid');
-  var elTabs   = document.getElementById('carTabs');
-  var elBrands = document.getElementById('carBrands');
-  var elMore   = document.getElementById('carMore');
-
-  /* 사진이 아직 없는 차량에 들어갈 실루엣 — 승용 / SUV / 승합·화물 */
   function svg(path) {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" fill="none" stroke="#191919" ' +
@@ -473,16 +403,130 @@
     biz:   svg('<path d="M6 46V14c0-2 2-4 4-4h58c3 0 6 1 8 4l12 16h20c3 0 6 3 6 6v10h-6M38 46h44M6 46h16M68 10v36"/>')
   };
   PH.ev = PH.sedan;
-
+  window.OCT_PH = PH;
   window.carImgFail = function (img) {
     img.onerror = null;
     img.src = PH[img.getAttribute('data-tab')] || PH.sedan;
     img.className = 'ph';
   };
 
-  function matches(v) {
-    if (state.tab !== 'all' && v.tab !== state.tab) return false;
+  /* 실제 월 납입금이 있는 차 (ray-data.js). 다른 차는 금액을 지어내지 않고 차량가만 보여 준다 */
+  window.OCT_MONTHLY = {};
+  if (window.OCT_RAY && !OCT_RAY.placeholder && OCT_RAY.plans && OCT_RAY.plans[0]) {
+    OCT_MONTHLY['레이'] = OCT_RAY.plans[0].monthly + ' · 보증금 0원';
+  }
+})();
+
+var ALL_CARS = buildCatalog();
+
+/* ================================================
+   신뢰 지표 — 차종 · 트림 수는 가격표에서 직접 센다
+   ================================================ */
+(function () {
+  var trims = ALL_CARS.reduce(function (s, v) { return s + v.trimCount; }, 0);
+  document.getElementById('pfModels').innerHTML = ALL_CARS.length + '<small>종</small>';
+  document.getElementById('pfTrims').innerHTML = trims.toLocaleString() + '<small>개</small>';
+})();
+
+/* ================================================
+   즉시출고 특가 — ray-data.js 그대로
+   ================================================ */
+(function () {
+  var box = document.getElementById('dealBox');
+  if (!window.OCT_RAY || OCT_RAY.placeholder) { document.getElementById('deal').hidden = true; return; }
+  OCT_RAY.plans.forEach(function (p) {
+    var el = document.createElement('div');
+    el.className = 'plan';
+    var href = p.key === 'lowcredit' ? 'lowcredit.html' : 'ray.html';
+    el.innerHTML =
+      '<span class="pt">' + p.tag + '</span>' +
+      '<h4>' + p.name + '</h4>' +
+      '<div class="from"><b>' + p.monthly.replace('월 ', '월 ') + '</b></div>' +
+      '<div class="zero"><span>보증금 ' + p.deposit + '</span><span>선납금 ' + p.prepay + '</span><span>' + p.term + '</span></div>' +
+      '<dl class="rates">' + p.rates.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="go"><a href="' + href + '">' + (p.key === 'lowcredit' ? '저신용 레이 상담' : '레이 상담받기') + '</a></div>';
+    box.appendChild(el);
+  });
+  document.getElementById('dealBasis').textContent = OCT_RAY.basis || '';
+})();
+
+/* ================================================
+   빠른 견적 — 고른 값을 quote.html 로 넘긴다
+   ================================================ */
+(function () {
+  var prod = '장기렌트';
+  var segs = document.querySelectorAll('#qfProd button');
+  segs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      prod = b.dataset.v;
+      segs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+
+  var elB = document.getElementById('qfBrand'), elM = document.getElementById('qfModel'), elCar = document.getElementById('qfCar');
+  var brands = Object.keys(CAR_TREE);
+  elB.innerHTML = '<option value="">전체</option>' + brands.map(function (b) { return '<option>' + b + '</option>'; }).join('');
+
+  function fillModels() {
+    var list = ALL_CARS.filter(function (v) { return !elB.value || v.brand === elB.value; });
+    elM.innerHTML = '<option value="">차종 선택</option>' + list.map(function (v) {
+      return '<option value="' + ALL_CARS.indexOf(v) + '">' + (elB.value ? '' : v.brand + ' ') + v.name + '</option>';
+    }).join('');
+    showCar();
+  }
+  function showCar() {
+    var v = ALL_CARS[elM.value];
+    if (!v) { elCar.className = 'qf-car empty'; elCar.textContent = '차종을 고르면 사진과 시작 가격이 나옵니다.'; return; }
+    var img = v.img
+      ? '<img src="' + v.img + '" alt="" data-tab="' + v.tab + '" onerror="carImgFail(this)">'
+      : '<img class="ph" src="' + (OCT_PH[v.tab] || OCT_PH.sedan) + '" alt="">';
+    var mo = OCT_MONTHLY[v.name] ? '<span class="mo">' + OCT_MONTHLY[v.name] + '</span>' : '';
+    elCar.className = 'qf-car';
+    elCar.innerHTML = img + '<div><div class="nm">' + v.brand + ' ' + v.name + '</div>' +
+      '<div class="pr">차량가 <b>' + manwon(v.price) + '원</b>부터 · 트림 ' + v.trimCount + '개</div>' + mo + '</div>';
+  }
+  elB.addEventListener('change', fillModels);
+  elM.addEventListener('change', showCar);
+  fillModels();
+
+  document.getElementById('qfGo').addEventListener('click', function () {
+    var q = new URLSearchParams();
+    var v = ALL_CARS[elM.value];
+    if (v) { q.set('brand', v.brand); q.set('cat', v.cat); q.set('model', v.model); }
+    q.set('prod', prod);
+    var term = document.getElementById('qfTerm').value;
+    if (term) q.set('term', term);
+    location.href = 'quote.html?' + q.toString();
+  });
+})();
+
+/* ================================================
+   내 차 선택하기
+   ================================================ */
+(function () {
+  var ALL = ALL_CARS;
+  var PAGE = 12;
+  var BANDS = [
+    { k: 'all', label: '전체 가격', min: 0, max: Infinity },
+    { k: 'b2',  label: '2천만원 미만', min: 0, max: 20000000 },
+    { k: 'b3',  label: '2천만원대', min: 20000000, max: 30000000 },
+    { k: 'b4',  label: '3천만원대', min: 30000000, max: 40000000 },
+    { k: 'b5',  label: '4천만원 이상', min: 40000000, max: Infinity }
+  ];
+  var state = { tab: 'all', brand: '전체', band: 'all', sort: 'rec', q: '', shown: PAGE };
+
+  var elGrid   = document.getElementById('carGrid');
+  var elTabs   = document.getElementById('carTabs');
+  var elBrands = document.getElementById('carBrands');
+  var elBands  = document.getElementById('carBands');
+  var elMore   = document.getElementById('carMore');
+  var elCount  = document.getElementById('carCount');
+
+  function matches(v, ignoreTab) {
+    if (!ignoreTab && state.tab !== 'all' && v.tab !== state.tab) return false;
     if (state.brand !== '전체' && v.brand !== state.brand) return false;
+    var b = BANDS.filter(function (x) { return x.k === state.band; })[0];
+    if (v.price < b.min || v.price >= b.max) return false;
     if (state.q) {
       var hay = (v.brand + v.name + v.cat + v.tags.join('')).replace(/\s/g, '').toLowerCase();
       if (hay.indexOf(state.q) === -1) return false;
@@ -491,21 +535,23 @@
   }
 
   function cardHTML(v) {
-    var badge = v.badge
-      ? '<span class="badge ' + v.badge.tone + '">' + v.badge.text + '</span>' : '';
+    var badge = v.badge ? '<span class="badge ' + v.badge.tone + '">' + v.badge.text + '</span>' : '';
     var img = v.img
-      ? '<img src="' + v.img + '" alt="' + v.name + '" loading="lazy" data-tab="' + v.tab + '" onerror="carImgFail(this)">'
-      : '<img class="ph" src="' + (PH[v.tab] || PH.sedan) + '" alt="">';
+      ? '<img src="' + v.img + '" alt="' + v.brand + ' ' + v.name + '" loading="lazy" data-tab="' + v.tab + '" onerror="carImgFail(this)">'
+      : '<img class="ph" src="' + (OCT_PH[v.tab] || OCT_PH.sedan) + '" alt="">';
+    var fuels = (v.tags[0] && v.tags[0].indexOf('트림') === -1 ? v.tags[0].split(' · ') : []);
+    var mo = OCT_MONTHLY[v.name] ? '<div class="mo">' + OCT_MONTHLY[v.name] + '</div>' : '';
     return '' +
       '<a class="car" href="' + quoteUrl(v) + '">' +
         '<div class="car-img">' + badge + img + '</div>' +
         '<div class="car-body">' +
           '<div class="brand">' + v.brand + '</div>' +
           '<h3>' + v.name + '</h3>' +
-          '<div class="tags">' + v.tags.join(' ') + '</div>' +
+          '<div class="fuel">' + fuels.map(function (f) { return '<span>' + f + '</span>'; }).join('') +
+            '<span>트림 ' + v.trimCount + '개</span></div>' +
           '<div class="car-price">' +
             '<div class="lbl">차량가</div>' +
-            '<div class="val">' + manwon(v.price) + '원<span>부터</span></div>' +
+            '<div class="val">' + manwon(v.price) + '원<span>부터</span></div>' + mo +
           '</div>' +
           '<span class="car-cta">카톡 견적 받기</span>' +
         '</div>' +
@@ -513,46 +559,44 @@
   }
 
   function render() {
-    var list = ALL.filter(matches);
+    var list = ALL.filter(function (v) { return matches(v); });
+    if (state.sort === 'low')  list = list.slice().sort(function (a, b) { return a.price - b.price; });
+    if (state.sort === 'high') list = list.slice().sort(function (a, b) { return b.price - a.price; });
 
+    elCount.innerHTML = '조건에 맞는 차량 <b>' + list.length + '</b>종';
     if (!list.length) {
-      elGrid.innerHTML = '<p class="car-none">조건에 맞는 차량이 없습니다.<br>다른 탭이나 검색어로 찾아보세요.</p>';
+      elGrid.innerHTML = '<p class="car-none">조건에 맞는 차량이 없습니다.<br>가격대나 검색어를 바꿔 보세요.</p>';
       elMore.style.display = 'none';
     } else {
       elGrid.innerHTML = list.slice(0, state.shown).map(cardHTML).join('');
       elMore.style.display = list.length > state.shown ? 'block' : 'none';
-      document.getElementById('carMoreBtn').textContent =
-        '차량 더보기 (' + (list.length - state.shown) + '대)';
+      document.getElementById('carMoreBtn').textContent = '차량 더보기 (' + (list.length - state.shown) + '대)';
     }
 
-    // 탭 옆 숫자는 지금 브랜드·검색어 기준으로 다시 센다
     Array.prototype.forEach.call(elTabs.children, function (btn) {
       var key = btn.dataset.k;
-      var saved = state.tab; state.tab = key;
-      var n = ALL.filter(matches).length;
-      state.tab = saved;
+      var n = ALL.filter(function (v) { return matches(v, true) && (key === 'all' || v.tab === key); }).length;
       btn.querySelector('.n').textContent = n;
       btn.classList.toggle('on', key === state.tab);
       btn.setAttribute('aria-selected', key === state.tab ? 'true' : 'false');
     });
-    Array.prototype.forEach.call(elBrands.children, function (btn) {
-      btn.classList.toggle('on', btn.dataset.b === state.brand);
+    Array.prototype.forEach.call(elBrands.children, function (btn) { btn.classList.toggle('on', btn.dataset.b === state.brand); });
+    Array.prototype.forEach.call(elBands.children, function (btn) {
+      var on = btn.dataset.k === state.band;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
-  /* 탭 */
   elTabs.innerHTML = CAT_TABS.map(function (t) {
-    return '<button type="button" role="tab" data-k="' + t.key + '">' +
-           t.label + '<span class="n"></span></button>';
+    return '<button type="button" role="tab" data-k="' + t.key + '">' + t.label + '<span class="n"></span></button>';
   }).join('');
   elTabs.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     state.tab = b.dataset.k; state.shown = PAGE; render();
   });
 
-  /* 브랜드 */
-  var brands = ['전체'].concat(Object.keys(CAR_TREE));
-  elBrands.innerHTML = brands.map(function (b) {
+  elBrands.innerHTML = ['전체'].concat(Object.keys(CAR_TREE)).map(function (b) {
     return '<button type="button" data-b="' + b + '">' + b + '</button>';
   }).join('');
   elBrands.addEventListener('click', function (e) {
@@ -560,18 +604,36 @@
     state.brand = b.dataset.b; state.shown = PAGE; render();
   });
 
-  /* 검색 */
+  elBands.innerHTML = BANDS.map(function (b) {
+    return '<button type="button" data-k="' + b.k + '">' + b.label + '</button>';
+  }).join('');
+  elBands.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.band = b.dataset.k; state.shown = PAGE; render();
+  });
+
+  document.getElementById('carSort').addEventListener('change', function (e) {
+    state.sort = e.target.value; state.shown = PAGE; render();
+  });
   document.getElementById('carSearch').addEventListener('input', function (e) {
     state.q = e.target.value.replace(/\s/g, '').toLowerCase();
     state.shown = PAGE; render();
   });
-
-  /* 더보기 */
   document.getElementById('carMoreBtn').addEventListener('click', function () {
     state.shown += PAGE; render();
   });
 
   render();
+})();
+
+/* 섹션이 화면에 들어오면 살짝 올라오게 */
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
 })();
 </script>
 <!-- 네이버 프리미엄 로그분석 (공통) -->
