@@ -77,7 +77,7 @@ async function handleQuote(request, env, url, ctx) {
         : ray
           ? `[온니카톡 레이 즉시출고] ${phone} / ${car.replace(/^\[레이 즉시출고\]\s*/, '')}`
           : `[온니카톡 견적] ${name} / ${car}`,
-      html: mailHtml({ lowCredit, ray, reply, name, car, phone, kakao: oneLine(str(p.kakao_id, 30)) || '-', email: email || '-', detail }),
+      html: mailHtml({ lowCredit, ray, callOk: ray && p.call_ok === true, reply, name, car, phone, kakao: oneLine(str(p.kakao_id, 30)) || '-', email: email || '-', detail }),
     });
     await env.MAILER.send(new EmailMessage(env.MAIL_FROM, env.MAIL_TO, raw));
     if (ctx) ctx.waitUntil(forwardLead(request, env, p, lowCredit ? 'lowcredit' : ray ? 'ray' : 'quote'));
@@ -99,13 +99,13 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function mailHtml({ lowCredit, ray, reply, name, car, phone, kakao, email, detail }) {
+function mailHtml({ lowCredit, ray, callOk, reply, name, car, phone, kakao, email, detail }) {
   const row = (k, v) =>
     `<tr><th style="width:110px;text-align:left;padding:8px 10px;background:#f5f5f5;border-bottom:1px solid #e5e5e5;font-weight:700">${esc(k)}</th><td style="padding:8px 10px;border-bottom:1px solid #e5e5e5">${esc(v)}</td></tr>`;
   return `<!doctype html><html><body style="margin:0;padding:24px;background:#ffffff;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1a1a1a;font-size:14px">
 <div style="max-width:620px;margin:0 auto;border-top:4px solid #F2C230">
 <h1 style="font-size:18px;margin:18px 0 6px">${lowCredit ? '온니카톡 저신용 전용 — 차량 추천 요청' : ray ? '온니카톡 레이 즉시출고 — 무보증 상담 요청' : '온니카톡 견적 신청'}</h1>
-<p style="margin:0 0 16px;color:#444"><b>${esc(reply)}</b>(으)로 회신해 주세요. 전화는 걸지 않습니다.</p>
+<p style="margin:0 0 16px;color:#444"><b>${esc(reply)}</b>(으)로 회신해 주세요. ${callOk ? '고객이 전화도 동의했습니다. 전화로 먼저 연락하세요.' : '전화는 걸지 않습니다.'}</p>
 <table style="width:100%;border-collapse:collapse;border-top:2px solid #1a1a1a;font-size:14px">
 ${lowCredit
     ? `${row('구분', '저신용 전용')}${row('휴대폰', phone)}${row('조건', car)}`
