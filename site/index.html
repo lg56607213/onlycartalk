@@ -437,7 +437,7 @@ var ALL_CARS = buildCatalog();
   OCT_RAY.plans.forEach(function (p) {
     var el = document.createElement('div');
     el.className = 'plan';
-    var href = p.key === 'lowcredit' ? 'lowcredit.html' : 'ray.html';
+    var href = 'ray.html#form';   // 레이를 보고 누른 손님은 레이 신청 칸으로 바로 보낸다
     el.innerHTML =
       '<span class="pt">' + p.tag + '</span>' +
       '<h4>' + p.name + '</h4>' +
