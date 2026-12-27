@@ -77,7 +77,7 @@ async function handleQuote(request, env, url, ctx) {
         : ray
           ? `[온니카톡 레이 즉시출고] ${phone} / ${car.replace(/^\[레이 즉시출고\]\s*/, '')}`
           : `[온니카톡 견적] ${name} / ${car}`,
-      html: mailHtml({ lowCredit, ray, callOk: ray && p.call_ok === true, reply, name, car, phone, kakao: oneLine(str(p.kakao_id, 30)) || '-', email: email || '-', detail }),
+      html: mailHtml({ lowCredit, ray, callOk: (ray || lowCredit) && p.call_ok === true, reply, name, car, phone, kakao: oneLine(str(p.kakao_id, 30)) || '-', email: email || '-', detail }),
     });
     await env.MAILER.send(new EmailMessage(env.MAIL_FROM, env.MAIL_TO, raw));
     if (ctx) ctx.waitUntil(forwardLead(request, env, p, lowCredit ? 'lowcredit' : ray ? 'ray' : 'quote'));
