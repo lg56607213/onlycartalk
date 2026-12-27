@@ -172,7 +172,8 @@ function octSourceLabel() {
     if (s.utm_term)     extra.push('검색어 ' + s.utm_term);
     if (main) {
       return main + (extra.length ? ' (' + extra.join(', ') + ')' : '') +
-             (s._at ? ' · 최초유입 ' + s._at : '');
+             (s._at ? ' · 최초유입 ' + s._at : '') +
+             (s._page && s._page.indexOf('/guide/') === 0 ? ' · 처음 본 글 ' + s._page : '');
     }
   }
   // 광고 표시가 없으면 어디서 넘어왔는지라도 남김.
