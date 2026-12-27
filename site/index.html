@@ -10,11 +10,11 @@
 <meta property="og:title" content="온니카톡 | 견적은 오직 카톡으로">
 <meta property="og:description" content="전화 없이 카톡으로만 받는 장기렌트 · 리스 · 할부 견적.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.onlycartalk.com/assets/promo/ray-og-1200x630.png">
+<meta property="og:image" content="https://www.onlycartalk.com/assets/promo/ray-og-v2.png">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home.css?v=20261227">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,6 +55,19 @@
     </nav>
   </div>
 </header>
+
+<!-- ===== 레이 배너 — 금액은 ray-data.js 의 저신용 48개월을 그대로 쓴다 ===== -->
+<a class="rb" href="ray.html" id="rayBanner">
+  <span class="wrap rb-in">
+    <span class="rb-tx">
+      <span class="rb-t">저신용자 레이 장기렌트</span>
+      <b>보증금 0원, <span id="rbPrice">월 49만 원</span></b>
+      <span class="rb-s"><span id="rbTerm">48개월 기준</span><span id="rbSupply"></span></span>
+      <span class="rb-go">레이 신청하기</span>
+    </span>
+    <img src="assets/cars/ray-hd.webp" alt="기아 레이" width="926" height="585">
+  </span>
+</a>
 
 <!-- ===== 히어로 + 빠른 견적 ===== -->
 <section class="hx">
@@ -120,7 +133,7 @@
         <span class="t">레이 즉시출고</span>
         <h3>보증금 0원, 선납금 0원</h3>
         <p>운전면허증만 있으면 신청할 수 있습니다. 저신용자 전용 조건도 따로 있습니다.</p>
-        <img src="assets/cars/ray-cut.png" alt="기아 레이" width="330" height="225" loading="lazy">
+        <img src="assets/cars/ray-hd.webp" alt="기아 레이" width="926" height="585" loading="lazy">
       </div>
       <!-- 상품 카드는 ray-data.js 로 그린다 -->
     </div>
@@ -386,7 +399,7 @@
 
 <script src="car-data.js"></script>
 <script src="ray-data.js?v=20261227b"></script>
-<script src="assets/catalog.js"></script>
+<script src="assets/catalog.js?v=20261227"></script>
 <script src="assets/site.js"></script>
 <script>
 /* 공통: 사진 없는 차 실루엣 */
@@ -426,6 +439,18 @@ var ALL_CARS = buildCatalog();
   var trims = ALL_CARS.reduce(function (s, v) { return s + v.trimCount; }, 0);
   document.getElementById('pfModels').innerHTML = ALL_CARS.length + '<small>종</small>';
   document.getElementById('pfTrims').innerHTML = trims.toLocaleString() + '<small>개</small>';
+})();
+
+/* ================================================
+   레이 배너 — 금액과 매달 출고 대수
+   ================================================ */
+(function () {
+  var el = document.getElementById('rayBanner'), d = window.OCT_RAY;
+  var p = d && !d.placeholder && d.plans.filter(function (x) { return x.key === 'lowcredit'; })[0];
+  var r = p && p.rates.filter(function (x) { return x[0] === '48개월'; })[0];
+  if (!r) { el.hidden = true; return; }
+  document.getElementById('rbPrice').textContent = r[1];
+  if (d.supply) document.getElementById('rbSupply').textContent = '매달 ' + d.supply + ' 출고';
 })();
 
 /* ================================================

@@ -17,6 +17,29 @@
 @media (max-width: 760px) { .topline .tl-hide { display: none; } .topline .wrap { gap: 12px; } .topline span + span::before { margin-right: 12px; } }
 
 /* ── 히어로 ───────────────────────────────── */
+/* 레이 배너 */
+.rb { display: block; background: #F2C230; color: #191919; overflow: hidden; }
+.rb[hidden] { display: none; }
+.rb-in { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.rb-tx { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 36px; padding: 26px 0; }
+.rb-t, .rb-tx > b, .rb-s { grid-column: 1; }
+.rb-t { font-size: 16px; font-weight: 700; }
+.rb-tx > b { margin-top: 2px; font-size: 38px; font-weight: 800; line-height: 1.25; letter-spacing: -.04em; word-break: keep-all; }
+.rb-tx > b span { white-space: nowrap; }
+.rb-s { margin-top: 6px; font-size: 14.5px; font-weight: 600; }
+.rb-s span + span:not(:empty)::before { content: ", "; }
+.rb-go { grid-column: 2; grid-row: 1 / span 3; padding: 16px 26px; border-radius: 10px; background: #191919; color: #fff; font-size: 16px; font-weight: 800; white-space: nowrap; transition: background .15s; }
+.rb:hover .rb-go { background: #3a3a3a; }
+.rb img { width: 290px; height: auto; margin: 10px 0 6px; flex: none; }
+@media (max-width: 860px) {
+  .rb-in { gap: 4px; }
+  .rb-tx { display: block; padding: 18px 0; flex: 1; min-width: 0; }
+  .rb-t, .rb-s { display: block; font-size: 13.5px; }
+  .rb-tx > b { display: block; font-size: 25px; }
+  .rb-go { display: inline-block; margin-top: 12px; padding: 11px 16px; font-size: 14.5px; }
+  .rb img { width: 50%; max-width: 270px; margin: 0 -14px 0 -10px; }
+}
+
 .hx { background: #191919; color: #fff; position: relative; overflow: hidden; }
 .hx::after {
   content: ""; position: absolute; inset: auto -10% -60% 40%; height: 120%;
@@ -105,7 +128,7 @@
 .deal-vis .t { align-self: flex-start; justify-self: start; padding: 5px 11px; border-radius: 100px; background: #191919; color: #F2C230; font-size: 12px; font-weight: 800; }
 .deal-vis h3 { margin-top: 12px; font-size: 24px; font-weight: 900; letter-spacing: -.03em; color: #191919; line-height: 1.3; word-break: keep-all; }
 .deal-vis p { margin-top: 6px; font-size: 13.5px; color: #4A3F12; line-height: 1.65; word-break: keep-all; }
-.deal-vis img { margin-top: auto; width: 100%; max-width: 330px; align-self: center; padding-top: 10px; }
+.deal-vis img { margin-top: auto; width: 100%; height: auto; max-width: 330px; align-self: center; padding-top: 10px; }
 .plan { padding: 24px 24px 22px; display: flex; flex-direction: column; }
 .plan + .plan { border-left: 1px solid #ECEEF1; }
 .plan .pt { font-size: 12px; font-weight: 800; color: #6B7280; }
