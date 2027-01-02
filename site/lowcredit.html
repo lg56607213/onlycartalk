@@ -228,7 +228,7 @@
         <label class="flabel" for="inp-phone"><i>5</i>카톡 받을 휴대폰 번호</label>
         <input type="text" id="oct-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input class="input-field" type="tel" id="inp-phone" placeholder="010-0000-0000"
-               oninput="fmtPhone(this)" maxlength="13" inputmode="numeric" autocomplete="tel">
+               oninput="fmtPhone(this)" maxlength="20" inputmode="numeric" autocomplete="tel">
         <p class="lc-hint">이 번호의 카카오톡으로 연락드립니다. 아래를 고르지 않으시면 전화는 드리지 않습니다.</p>
         <label class="agree-row" style="margin-top:10px">
           <input type="checkbox" id="call-ok">
@@ -368,7 +368,7 @@
 </div>
 
 <script src="lowcredit-data.js"></script>
-<script src="assets/site.js?v=20261228"></script>
+<script src="assets/site.js?v=20270102"></script>
 <script>
 /* ================================================
    가능 차종 예시 — lowcredit-data.js 를 그대로 그린다
@@ -437,18 +437,20 @@ document.querySelectorAll(".lc-opts").forEach(grp => {
   });
 });
 
+octFormBar(() => Object.keys(LC_LABEL).some(k => lc[k]) || !!document.getElementById("inp-phone").value);
+
 function validateLowCredit() {
+  fmtPhone(document.getElementById("inp-phone"));   // 자동 입력은 입력 이벤트 없이 채워지기도 한다
   for (const key of Object.keys(LC_LABEL)) {
     if (!lc[key]) {
-      showToast(LC_LABEL[key] + "을(를) 선택해 주세요");
-      document.querySelector('.lc-opts[data-key="' + key + '"]').scrollIntoView({ behavior: "smooth", block: "center" });
+      octFormError(document.querySelector('.lc-opts[data-key="' + key + '"]'), LC_LABEL[key] + "을(를) 선택해 주세요");
       return false;
     }
   }
   const phone = document.getElementById("inp-phone").value.trim();
-  if (!phone) { showToast("카톡 받을 휴대폰 번호를 입력해 주세요"); document.getElementById("inp-phone").focus(); return false; }
-  if (!/^01\d-\d{3,4}-\d{4}$/.test(phone)) { showToast("올바른 휴대폰 번호를 입력해 주세요"); document.getElementById("inp-phone").focus(); return false; }
-  if (!document.getElementById("agree").checked) { showToast("개인정보 수집·이용에 동의해 주세요"); return false; }
+  if (!phone) { octFormError(document.getElementById("inp-phone"), "카톡 받을 휴대폰 번호를 입력해 주세요"); return false; }
+  if (!/^01\d-\d{3,4}-\d{4}$/.test(phone)) { octFormError(document.getElementById("inp-phone"), "휴대폰 번호를 다시 확인해 주세요. 예: 010-1234-5678"); return false; }
+  if (!document.getElementById("agree").checked) { octFormError(document.getElementById("agree").closest("label"), "개인정보 수집·이용에 동의해 주세요"); return false; }
   return true;
 }
 
@@ -525,7 +527,7 @@ async function submitLowCredit() {
   } catch (err) {
     document.getElementById("loading").classList.remove("show");
     btn.disabled = false;
-    showToast("전송 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.");
+    octFormError(btn, "접수되지 않았습니다. 잠시 후 다시 눌러 주세요. 급하시면 02-6925-0517 로 전화 주세요.");
     console.error("저신용 전용 접수 오류:", err);
   }
 }

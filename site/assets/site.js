@@ -201,6 +201,8 @@ try { octCapture(); } catch (e) {}
 /* 휴대폰 번호 자동 하이픈 */
 function fmtPhone(el) {
   var v = el.value.replace(/\D/g, '');
+  // 휴대폰 자동 입력은 +82 10-... 형태로 들어오기도 한다
+  if (/^82\d/.test(v)) v = '0' + v.slice(2).replace(/^0/, '');
   if (v.length > 11) v = v.slice(0, 11);
   if (v.length > 7) v = v.slice(0, 3) + '-' + v.slice(3, 7) + '-' + v.slice(7);
   else if (v.length > 3) v = v.slice(0, 3) + '-' + v.slice(3);
@@ -276,4 +278,55 @@ function octRayConversion() {
     window.dataLayer.push({ event: 'ray_submit', form: 'ray' });
     if (typeof window.gtag === 'function') window.gtag('event', 'ray_submit');
   } catch (e) {}
+}
+
+/* ================================================
+   신청서 안내 — 레이(ray.html) · 저신용(lowcredit.html) 공용
+   ------------------------------------------------
+   octFormError(el, msg) : 빠진 칸 바로 아래에 빨간 안내를 남기고 그 칸으로 옮긴다.
+                           (토스트는 3초 뒤 사라지고 휴대폰 자판에 가려 놓치기 쉽다)
+   octFormBar(started)   : 아래 고정 단추는 신청서로 데려가는 단추다. 신청서가 보이는 동안에는
+                           숨겨서, 이름이 비슷한 접수 단추와 헷갈리지 않게 한다.
+                           이미 작성 중이면 신청서 처음이 아니라 접수 단추로 데려간다.
+   ================================================ */
+function octFormErrorClear() {
+  document.querySelectorAll('.form-err').forEach(function (e) { e.parentNode.removeChild(e); });
+  document.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+}
+
+function octFormError(el, msg) {
+  octFormErrorClear();
+  var box = document.createElement('p');
+  box.className = 'form-err';
+  box.setAttribute('role', 'alert');
+  box.textContent = msg;
+  box.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#FDECEB;color:#B3261E;font-size:14px;font-weight:700;line-height:1.5';
+  el.insertAdjacentElement('afterend', box);
+  showToast(msg);
+  if (el.matches('input')) {
+    el.setAttribute('aria-invalid', 'true');
+    el.focus({ preventScroll: true });
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function octFormBar(started) {
+  var bar = document.getElementById('mobile-bar');
+  var form = document.getElementById('form');
+  var wrap = document.getElementById('form-wrap');
+  var btn = document.getElementById('submit-btn');
+  if (!bar || !form || !wrap || !btn) return;
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (es) {
+      bar.style.display = es[es.length - 1].isIntersecting ? 'none' : '';
+    }, { rootMargin: '-64px 0px -76px 0px' }).observe(form);
+  }
+  bar.querySelector('.cta').addEventListener('click', function (e) {
+    if (wrap.style.display === 'none' || !started()) return;
+    e.preventDefault();
+    btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  // 고치면 안내를 지운다
+  wrap.addEventListener('input', octFormErrorClear);
+  wrap.addEventListener('click', function (e) { if (e.target.closest('.lc-opt')) octFormErrorClear(); });
 }
